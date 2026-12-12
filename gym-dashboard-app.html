@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IronPulse Gym Dashboard</title>
+<meta name="claude:search" content="A responsive gym management dashboard. Add and remove gym members with photo, name, contact and working days, view each member's attendance records and pie chart, browse a calendar, and see the Strength Zone and Yoga Studio. Light and dark mode with a sidebar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet"href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="side" id="side">
+
+        <div class="logo">
+            <i class="fa-solid fa-dumbbell"></i>
+            IronPulse
+        </div>
+
+        <a href="#home">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="#about">
+            <i class="fa-solid fa-circle-info"></i>
+            About
+        </a>
+
+        <a href="#calendar">
+            <i class="fa-solid fa-calendar-days"></i>
+            Calendar
+        </a>
+
+        <a href="#members">
+            <i class="fa-solid fa-users"></i>
+            Gym Members
+        </a>
+
+        <a href="#days">
+            <i class="fa-solid fa-clock"></i>
+            Working Days
+        </a>
+
+        <a href="#strength">
+            <i class="fa-solid fa-weight-hanging"></i>
+            Strength Zone
+        </a>
+
+        <a href="#yoga">
+            <i class="fa-solid fa-spa"></i>
+            Yoga Studio
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Top Navigation -->
+        <div class="top">
+
+            <div style="display:flex; gap:10px; align-items:center;">
+
+                <button class="btn ghost" id="burger" aria-label="Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h1 id="title">Home</h1>
+
+            </div>
+
+            <button class="btn ghost" id="theme" aria-label="Toggle theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+        </div>
+
+
+        <!-- Home Section -->
+        <section class="page" id="home">
+
+            <div class="grid stats" id="stats"></div>
+
+            <!-- Image Slider -->
+            <div class="swiper" id="sw">
+
+                <div class="track">
+
+                    <div class="slide s1">
+                        <i class="fa-solid fa-dumbbell"></i>
+
+                        <h2>Build Your Strength</h2>
+
+                        <p>
+                            Free weights, racks and machines
+                            in our Strength Zone.
+                        </p>
+                    </div>
+
+
+                    <div class="slide s2">
+                        <i class="fa-solid fa-spa"></i>
+
+                        <h2>Find Your Balance</h2>
+
+                        <p>
+                            Daily classes at the Yoga Studio
+                            for every level.
+                        </p>
+                    </div>
+
+
+                    <div class="slide s3">
+                        <i class="fa-solid fa-people-group"></i>
+
+                        <h2>Train Together</h2>
+
+                        <p>
+                            Friendly coaches and a motivating community.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <button class="nav l" aria-label="Previous">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button class="nav r" aria-label="Next">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <div class="dots"></div>
+
+            </div>
+
+
+            <!-- Home Cards -->
+            <div class="two">
+
+                <div class="card rec">
+
+                    <h2>
+                        <i class="fa-solid fa-bell-concierge"></i>
+                        Gym Reception
+                    </h2>
+
+                    <ul style="padding:0; margin:0;">
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            Open daily 5:00 AM – 10:00 PM
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            +977 1 555 0123
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            front@ironpulse.fit
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-id-card"></i>
+                            New member sign-up and ID cards
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-lock"></i>
+                            Locker rental and towel service
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h2>Welcome</h2>
+
+                    <p style="color:var(--mu);">
+                        Manage members, track working days
+                        and attendance, and keep your whole
+                        gym organised from one dashboard.
+                    </p>
+
+                    <a
+                        class="btn"
+                        href="#members"
+                        style="text-decoration:none; display:inline-block;"
+                    >
+                        Open Members
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- About Section -->
+        <section class="page" id="about">
+
+            <div class="card">
+
+                <h2>About IronPulse</h2>
+
+                <p style="color:var(--mu); line-height:1.7;">
+                    IronPulse is a full-service fitness centre
+                    with a dedicated Strength Zone, a calm Yoga
+                    Studio and certified trainers. This dashboard
+                    keeps member profiles, contact details,
+                    working days and attendance records in one place.
+                </p>
+
+                <div class="tags">
+
+                    <span>Certified trainers</span>
+
+                    <span>Modern equipment</span>
+
+                    <span>Group classes</span>
+
+                    <span>Personal coaching</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Calendar Section -->
+        <section class="page" id="calendar">
+
+            <div class="card">
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        margin-bottom:12px;
+                    "
+                >
+
+                    <button
+                        class="btn ghost"
+                        id="pm"
+                        aria-label="Previous month"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+
+                    <h2 id="mt" style="margin:0;"></h2>
+
+
+                    <button
+                        class="btn ghost"
+                        id="nm"
+                        aria-label="Next month"
+                    >
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+
+                <div class="cal" id="cal"></div>
+
+
+                <div
+                    id="calinfo"
+                    style="margin-top:14px; color:var(--mu);"
+                >
+                    Tap a date to see who works out that day.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Gym Members Section -->
+        <section class="page" id="members">
+
+            <!-- Add Member Form -->
+            <div class="card" style="margin-bottom:18px;">
+
+                <h2>
+                    <i class="fa-solid fa-user-plus"></i>
+                    Add Member
+                </h2>
+
+
+                <form id="f">
+
+                    <label>
+                        Photo
+                        <input
+                            type="file"
+                            id="photo"
+                            accept="image/*"
+                        >
+                    </label>
+
+
+                    <label>
+                        Gender
+
+                        <select id="gender">
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+
+                    <label>
+                        First name
+                        <input id="fn" required>
+                    </label>
+
+
+                    <label>
+                        Middle name
+                        <input id="mn">
+                    </label>
+
+
+                    <label>
+                        Last name
+                        <input id="ln" required>
+                    </label>
+
+
+                    <label>
+                        Email
+                        <input
+                            id="em"
+                            type="email"
+                        >
+                    </label>
+
+
+                    <label>
+                        Contact
+                        <input
+                            id="ct"
+                            type="tel"
+                        >
+                    </label>
+
+
+                    <label>
+                        Hours per session
+                        <input
+                            id="hr"
+                            type="number"
+                            min="0.5"
+                            max="6"
+                            step="0.5"
+                            value="1.5"
+                        >
+                    </label>
+
+
+                    <label>
+                        Description
+                        <textarea
+                            id="ds"
+                            rows="2"
+                        ></textarea>
+                    </label>
+
+
+                    <!-- Working Days -->
+                    <div class="full">
+
+                        <small style="color:var(--mu);">
+                            Working days
+                        </small>
+
+                        <div
+                            class="chk"
+                            id="dpick"
+                            style="
+                                display:flex;
+                                gap:8px;
+                                flex-wrap:wrap;
+                                margin-top:6px;
+                            "
+                        ></div>
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <button class="btn full" type="submit">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Member
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- Members Grid -->
+            <div class="grid" id="mgrid"></div>
+
+        </section>
+
+
+        <!-- Working Days Section -->
+        <section class="page" id="days">
+
+            <div class="dayc" id="dayc"></div>
+
+        </section>
+
+
+        <!-- Strength Zone Section -->
+        <section class="page" id="strength">
+
+            <div class="card">
+
+                <div
+                    class="hero"
+                    style="
+                        background:linear-gradient(
+                            120deg,
+                            #0e7490,
+                            #1d4ed8
+                        );
+                    "
+                >
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+
+
+                <h2>Strength Zone</h2>
+
+
+                <p style="color:var(--mu);">
+                    Olympic platforms, power racks,
+                    dumbbells to 60 kg and cable stations.
+                    Coach-led sessions every day.
+                </p>
+
+
+                <div class="tw">
+
+                    <table>
+
+                        <tr>
+                            <th>Class</th>
+                            <th>Time</th>
+                            <th>Coach</th>
+                        </tr>
+
+                        <tr>
+                            <td>Powerlifting Basics</td>
+                            <td>6:00 AM</td>
+                            <td>Ravi</td>
+                        </tr>
+
+                        <tr>
+                            <td>Hypertrophy Circuit</td>
+                            <td>5:00 PM</td>
+                            <td>Sara</td>
+                        </tr>
+
+                        <tr>
+                            <td>Kettlebell Burn</td>
+                            <td>7:00 PM</td>
+                            <td>Mike</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Yoga Studio Section -->
+        <section class="page" id="yoga">
+
+            <div class="card">
+
+                <div
+                    class="hero"
+                    style="
+                        background:linear-gradient(
+                            120deg,
+                            #0d9488,
+                            #6366f1
+                        );
+                    "
+                >
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+
+
+                <h2>Yoga Studio</h2>
+
+
+                <p style="color:var(--mu);">
+                    A quiet, warm studio with mats and props
+                    provided. All levels welcome.
+                </p>
+
+
+                <div class="tw">
+
+                    <table>
+
+                        <tr>
+                            <th>Class</th>
+                            <th>Time</th>
+                            <th>Teacher</th>
+                        </tr>
+
+                        <tr>
+                            <td>Sunrise Vinyasa</td>
+                            <td>6:30 AM</td>
+                            <td>Anita</td>
+                        </tr>
+
+                        <tr>
+                            <td>Power Flow</td>
+                            <td>12:00 PM</td>
+                            <td>Leo</td>
+                        </tr>
+
+                        <tr>
+                            <td>Evening Restore</td>
+                            <td>8:00 PM</td>
+                            <td>Anita</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+		<!-- =========================
+     IRONPULSE GYM FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+
+            <div class="footer-logo">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>IronPulse</span>
+            </div>
+
+            <p>
+                Build strength, improve wellness, and
+                achieve your fitness goals with IronPulse.
+                Your fitness journey starts here.
+            </p>
+
+            <div class="footer-social">
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Twitter">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+                <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#members">Gym Members</a>
+            <a href="#calendar">Calendar</a>
+
+        </div>
+
+        <!-- Our Services -->
+        <div class="footer-links">
+
+            <h3>Our Facilities</h3>
+
+            <a href="#strength">Strength Zone</a>
+            <a href="#yoga">Yoga Studio</a>
+            <a href="#days">Working Days</a>
+            <a href="#members">Membership</a>
+
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-links footer-contact">
+
+            <h3>Contact Us</h3>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Kathmandu, Nepal
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                +977 1 555 0123
+            </p>
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                front@ironpulse.fit
+            </p>
+
+            <p>
+                <i class="fa-solid fa-clock"></i>
+                Daily: 5 AM – 10 PM
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Footer -->
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 IronPulse Gym. All Rights Reserved.
+        </p>
+
+        <div class="footer-bottom-links">
+
+            <a href="#">Privacy Policy</a>
+
+            <a href="#">Terms & Conditions</a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+    </main>
+
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+
+        <div class="card box" id="mbox"></div>
+
+    </div>
+	
+
+
+</body>
+<script src="script.js"></script>
+
+</html>
+
+
+
